@@ -21,6 +21,7 @@ Prediction of enzyme kinetic parameters is essential for designing and optimizin
   <img  src="Figures/UniKP.png" >
 </p>
 
+<!--
 **Applications of UniKP**
 
 This table summarizes representative progress made by uniKP in enzyme mining and evolution across diverse metabolic pathways and engineering applications, including the construction of high-efficiency biosynthesis platforms and the optimization of heterologous pathways. It provides a clear overview of the literature, enzyme types, target parameters, and applied mining/evolution strategies, serving as a quick reference for researchers. We also welcome broad collaboration with experimental biologists.
@@ -38,6 +39,218 @@ This table summarizes representative progress made by uniKP in enzyme mining and
 | [10.3390/catal14120905](https://doi.org/10.3390/catal14120905) | *Catalysts* | GABA production from MSG at neutral pH | Glutamate decarboxylase | kcat | Enzyme evolution |
 | [10.1101/2024.09.02.610684](https://doi.org/10.1101/2024.09.02.610684) | *bioRxiv* | Comprehensive exploration of yeast underground metabolism and prediction of by-products for native and heterologous compounds | 2,057 yeast metabolic enzymes | kcat | None / Metabolic networks |
 | ... | ... | ... | ... | ... | ... |
+-->
+
+## Applications of UniKP
+
+![16 application studies in 4 research areas. Updated December 2026.](Figures/unikp-scope.svg)
+
+[Highlights](#research-highlights) &nbsp;·&nbsp; [Publications](#selected-publications) &nbsp;·&nbsp; [Beyond applications](#beyond-applications) &nbsp;·&nbsp; [Contribute a study](#community-and-contributions)
+
+[UniKP](https://doi.org/10.1038/s41467-023-44113-1) estimates enzyme kinetics from a protein sequence and a substrate structure. Researchers have used these predictions to choose enzymes for biochemical assays, compare engineered variants, and study metabolic pathways where experimental measurements are sparse.
+
+![Enzyme discovery ranks candidates. Enzyme engineering compares variants. Metabolic engineering evaluates pathways. Systems biology models reaction networks.](Figures/unikp-landscape.svg)
+
+UniKP estimates turnover number (<i>k</i><sub>cat</sub>), the Michaelis constant (<i>K</i><sub>m</sub>), and catalytic efficiency (<i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub>).
+
+### Research highlights
+
+#### 01 &nbsp; Finding a sulfotransferase for tyrosine
+
+> **1,000** homologs ranked &nbsp; → &nbsp; **5** tested &nbsp; → &nbsp; **~6.5×** the activity of the initial hit
+
+Zhang and colleagues used UniKP to rank sulfotransferases by predicted <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub> for tyrosine. An *in vitro* assay confirmed the activity gain for the best candidate. None of the five candidates selected by sequence similarity alone exceeded the activity of the initial enzyme.
+
+[Zhang et al. · Chemical Engineering Journal (2026)](https://doi.org/10.1016/j.cej.2026.177249) &nbsp;·&nbsp; Fig. 1B and Supplementary Fig. S3
+
+#### 02 &nbsp; Testing variants for methyl β-elemene production
+
+> **18,354** variants ranked &nbsp; → &nbsp; **7** tested &nbsp; → &nbsp; **1** produced more methyl β-elemene
+
+Li and colleagues used UniKP twice, first to compare C-methyltransferases and then to rank germacrene A synthase variants by predicted <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub>. The team measured product formation for the seven highest-ranked variants. Three showed almost no activity despite their high predicted efficiency.
+
+[Li et al. · Journal of Integrative Plant Biology (2026)](https://doi.org/10.1111/jipb.70048) &nbsp;·&nbsp; [Table 1 and Fig. 6A](https://www.hznu.edu.cn/upload/resources/file/2025/10/29/7907361.pdf)
+
+#### 03 &nbsp; Comparing known and proposed reactions in yeast
+
+> **Yeast-MetaTwin** &nbsp;·&nbsp; **59,865** reactions &nbsp;·&nbsp; **16,244** metabolites &nbsp;·&nbsp; **1,976** metabolic genes
+
+Wu and colleagues studied *underground metabolism*, the network of side reactions that enzymes may catalyze in yeast. They used UniKP alongside other models to estimate <i>k</i><sub>cat</sub> and <i>K</i><sub>m</sub>. Predicted <i>K</i><sub>m</sub> values tended to be higher for these side reactions than for known reactions.
+
+[Wu et al. · Nature Catalysis (2026)](https://doi.org/10.1038/s41929-026-01523-w) &nbsp;·&nbsp; [Supplementary Fig. 19](https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41929-026-01523-w/MediaObjects/41929_2026_1523_MOESM1_ESM.pdf#page=22) &nbsp;·&nbsp; [Code](https://github.com/LiLabTsinghua/Yeast-MetaTwin)
+
+### Selected publications
+
+**15 journal articles and 1 preprint** · Each study is listed once under its primary application, including the three studies above.
+
+<details>
+<summary><strong>Enzyme discovery</strong> &nbsp;·&nbsp; 4 studies &nbsp;·&nbsp; Screening enzyme families</summary>
+
+**[CEM 2.0: Co-evolution–guided mining of superior extremophilic proteins via a curated proteome database and protein language model](https://doi.org/10.1016/j.engmic.2026.100301)**  
+Zhendong Zhang et al. · *Engineering Microbiology* **6**, 100301 (2026)  
+`Propionate CoA-transferase`  `Candidate selection`
+
+CEM 2.0 combined predicted <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub> with estimates of thermal stability and thermophilicity to select 16 candidates.
+
+**[AI-Assisted Metagenomic Mining of New Dye-Decolorizing Peroxidases: Systematic Biochemical Validation and Catalytic Structural Diversity](https://doi.org/10.1021/acs.jafc.6c06672)**  
+Yitong Liu et al. · *Journal of Agricultural and Food Chemistry* **74**, 28255–28267 (2026)  
+`Dye-decolorizing peroxidases`  `Activity assays`
+
+UniKP and CatPred ranked marine peroxidases in parallel. The team selected seven representatives across structural classes and detected activity in four.
+
+**[An AI-guided framework for discovery and evolution of sulfotransferases enables efficient sulfotyrosine bioproduction](https://doi.org/10.1016/j.cej.2026.177249)**  
+Pan Zhang et al. · *Chemical Engineering Journal* **540**, 177249 (2026)  
+`Sulfotransferases`  `Activity assays`
+
+The authors used predicted <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub> for tyrosine to rerank homologs from a sequence search. They compared the resulting shortlist with candidates selected by sequence similarity.
+
+**[Development of a high-efficiency N-acetylneuraminic acid production platform through multi-pathway synergistic engineering](https://doi.org/10.1016/j.tibtech.2025.07.016)**  
+Guozhen Ma et al. · *Trends in Biotechnology* **43**, 3105–3133 (2025)  
+`NeuAc synthase`  `Enzyme screening`
+
+The team used UniKP to predict <i>k</i><sub>cat</sub> during enzyme screening for N-acetylneuraminic acid production. The study also evaluated several changes to the host’s metabolism.
+
+</details>
+
+<details>
+<summary><strong>Enzyme engineering</strong> &nbsp;·&nbsp; 7 studies &nbsp;·&nbsp; Variant selection and activity assays</summary>
+
+**[Multidimensional Engineering of β-Glucosidase Cel1A for Enhanced Sophorose Synthesis](https://doi.org/10.1021/acs.jafc.6c10094)**  
+Jiaming Liu et al. · *Journal of Agricultural and Food Chemistry* **74**, 33153–33164 (2026)  
+`Cel1A β-glucosidase`  `Sophorose synthesis`
+
+The authors combined UniKP predictions with structural and energetic analyses to evaluate Cel1A variants for sophorose synthesis.
+
+**[Genomic prospecting and biochemical characterization of a novel thermostable 3-quinuclidinone reductase from hot spring metagenomes for efficient biocatalysis](https://doi.org/10.1128/aem.01490-26)**  
+Deshuai Lou et al. · *Applied and Environmental Microbiology* **92**, e0149026 (2026)  
+`3-Quinuclidinone reductase`  `Kinetic predictions`
+
+The authors compared three redesigned reductase variants with the parent enzyme using predicted <i>k</i><sub>cat</sub>, <i>K</i><sub>m</sub>, and <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub>.
+
+**[A multi-dimensional engineering strategy integrating computational design, self-cyclization and whole cell biocatalysis for efficient epilactose production](https://doi.org/10.1016/j.fochx.2026.104302)**  
+Shengjie Sun et al. · *Food Chemistry: X* **38**, 104302 (2026)  
+`Cellobiose 2-epimerase`  `Epilactose synthesis`
+
+Predicted <i>k</i><sub>cat</sub> guided the selection of ten variants for activity assays. Other parts of the study addressed enzyme stability and whole-cell catalysis.
+
+**[Enhancing the Promiscuous Phosphorylation Activity of Acid Phosphatase via Transition-State-Stabilization-Mediated Screening Strategy](https://doi.org/10.1021/acs.jafc.6c05476)**  
+Wei Song et al. · *Journal of Agricultural and Food Chemistry* **74**, 19871–19881 (2026)  
+`Acid phosphatases`  `Phosphate transfer`
+
+UniKP provided kinetic estimates for a study of phosphotransfer activity. The authors used a separate transition-state model for their main screen.
+
+**[Methylation of isopentenyl pyrophosphate by C-methyltransferase and optimizing irregular β-elemene yield using UniKP, an enzyme kinetic parameter prediction tool](https://doi.org/10.1111/jipb.70048)**  
+Tangli Li et al. · *Journal of Integrative Plant Biology* **68**, 1103–1117 (2026)  
+`Germacrene A synthase`  `Product analysis`
+
+The authors tested how well the synthase variants shortlisted by predicted <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub> supported production of methyl β-elemene.
+
+**[Enhancing Lactulose Production by An Engineered Escherichia coli via Enzymatic Modification and Compartmentalization](https://doi.org/10.1021/acs.jafc.5c04270)**  
+Meihereayi Mutailifu et al. · *Journal of Agricultural and Food Chemistry* **73**, 18876–18888 (2025)  
+`Cellobiose 2-epimerase`  `Lactulose synthesis`
+
+UniKP predictions informed the design of enzyme variants. The study combined this analysis with directed evolution and enzyme compartmentalization.
+
+**[Efficient Synthesis of γ-Aminobutyric Acid from Monosodium Glutamate Using an Engineered Glutamate Decarboxylase Active at a Neutral pH](https://doi.org/10.3390/catal14120905)**  
+Lulu Miao et al. · *Catalysts* **14**, 905 (2024)  
+`Glutamate decarboxylase`  `GABA synthesis`
+
+UniKP and DLKcat supplied <i>k</i><sub>cat</sub> predictions for variants tested at neutral pH. Separate models assessed stability and fitness.
+
+</details>
+
+<details>
+<summary><strong>Metabolic engineering</strong> &nbsp;·&nbsp; 3 studies &nbsp;·&nbsp; Pathway comparisons and branch points</summary>
+
+**[De novo biosynthesis of meroterpenoid grifolic acid in Yarrowia lipolytica](https://doi.org/10.1016/j.synbio.2026.10.015)**  
+Yuxiang Hong et al. · *Synthetic and Systems Biotechnology* **20**, 1–11 (2027) · Online in 2026  
+`Prenyltransferases`  `Grifolic acid`
+
+The authors used UniKP and CataPro predictions alongside molecular docking to compare prenyltransferases for a pathway in *Yarrowia lipolytica*.
+
+**[Engineering amino acid-derived malonyl-CoA pathways to boost polyketide production in Yarrowia lipolytica](https://doi.org/10.1016/j.ymben.2025.11.015)**  
+Jinpeng Wang et al. · *Metabolic Engineering* **94**, 99–109 (2026)  
+`Malonyl-CoA`  `Pathway comparison`
+
+The team compared routes from two amino acids using predicted <i>K</i><sub>m</sub> and <i>k</i><sub>cat</sub>/<i>K</i><sub>m</sub> alongside published kinetic measurements. The [author manuscript](https://doi.org/10.1101/2025.08.03.668335) lists the estimates in Table 2.
+
+**[Genome-scale Metabolic Modeling Guided Escherichia coli Engineering for De Novo Biosynthesis of Chrysanthemic Acid](https://doi.org/10.1002/advs.202512736)**  
+Jiangpeng Yu et al. · *Advanced Science* **13**, e12736 (2026)  
+`Chrysanthemic acid`  `Flux analysis`
+
+The researchers combined predicted <i>k</i><sub>cat</sub> and <i>K</i><sub>m</sub> with a metabolic model to compare competing reactions. Experiments supported the role of *ispA* as a key branch point.
+
+</details>
+
+<details>
+<summary><strong>Systems biology</strong> &nbsp;·&nbsp; 2 studies &nbsp;·&nbsp; Genome-scale models and network comparisons</summary>
+
+**[Systematically exploring yeast metabolism through retrobiosynthesis and deep learning](https://doi.org/10.1038/s41929-026-01523-w)**  
+Ke Wu et al. · *Nature Catalysis* **9**, 434–447 (2026)  
+`Yeast-MetaTwin`  `Network comparison`
+
+The authors compared <i>k</i><sub>cat</sub> and <i>K</i><sub>m</sub> distributions across known and proposed reactions using several predictors, including UniKP. [Analysis code](https://github.com/LiLabTsinghua/Yeast-MetaTwin)
+
+**[EMMAi: fast enzyme-allocation constraints in GEMs for improved biomass prediction across carbon sources](https://doi.org/10.1101/2025.05.01.651607)**  
+Juan P. Molina Ortiz et al. · *bioRxiv* (2025) · **Preprint**  
+`EMMAi`  `Biomass prediction`
+
+EMMAi used UniKP estimates of <i>k</i><sub>cat</sub> to constrain enzyme allocation in genome-scale models. The authors evaluated biomass predictions across carbon sources.
+
+</details>
+
+### Beyond applications
+
+These **9 papers** cover software integration, model evaluation, and reviews. They are separate from the 16 application studies.
+
+<details>
+<summary><strong>Method development and software integration</strong> &nbsp;·&nbsp; 2 papers</summary>
+
+**[EnzGFM](https://doi.org/10.1038/s41467-026-75283-3)** · Chong Wang et al. · *Nature Communications* **17**, 8760 (2026)  
+The team replaced the protein sequence encoder while keeping UniKP’s downstream architecture fixed to evaluate <i>K</i><sub>m</sub> prediction.
+
+**[Open Enzyme Database](https://doi.org/10.1093/nar/gkaf1082)** · Le Yuan et al. · *Nucleic Acids Research* **54**, D643–D651 (2026)  
+The database integrates UniKP with DLKcat and CatPred and shows predictions alongside distributions of experimental measurements.
+
+</details>
+
+<details>
+<summary><strong>Benchmarks and experimental comparisons</strong> &nbsp;·&nbsp; 5 papers</summary>
+
+**[Prospective variant screening](https://doi.org/10.1021/acs.jcim.6c01200)** · Zishuo Zeng et al. · *Journal of Chemical Information and Modeling* **66**, 14038–14052 (2026)  
+In a prospective test of 150 variants, UniKP-guided selection performed worse than random selection in this experiment.
+
+**[KinForm](https://doi.org/10.1038/s41540-026-00692-5)** · Saleh Alwer & Ronan M. T. Fleming · *npj Systems Biology and Applications* **12**, 71 (2026)  
+The authors varied the source of <i>k</i><sub>cat</sub> estimates, including UniKP, to measure how that choice affected predictions from enzyme-constrained metabolic models.
+
+**[CataPro](https://doi.org/10.1038/s41467-025-58038-4)** · Zechen Wang et al. · *Nature Communications* **16**, 2736 (2025)  
+The study compared UniKP and CataPro under different data splits and reused experimental datasets from the original UniKP study.
+
+**[CatPred](https://doi.org/10.1038/s41467-025-57215-9)** · Veda Sheersh Boorla & Costas D. Maranas · *Nature Communications* **16**, 2072 (2025)  
+The team retrained UniKP and DLKcat on CatPred-DB to compare predictions on the same data.
+
+**[Enzyme-constrained modeling](https://doi.org/10.1038/s41467-024-54897-5)** · Xiongying Yan et al. · *Nature Communications* **15**, 10441 (2024)  
+The authors compared four sources of <i>k</i><sub>cat</sub>, including UniKP. They chose AutoPACMEN for the final metabolic model.
+
+</details>
+
+<details>
+<summary><strong>Reviews and perspectives</strong> &nbsp;·&nbsp; 2 papers</summary>
+
+**[Representations and regression](https://doi.org/10.1093/bib/bbag533)** · Rui Zhou et al. · *Briefings in Bioinformatics* **27**, bbag533 (2026)  
+This review compares how models encode enzymes and substrates and discusses the regression strategy used in UniKP.
+
+**[Environmental conditions](https://doi.org/10.1021/acs.jcim.5c02428)** · Ali Malli et al. · *Journal of Chemical Information and Modeling* **66**, 42–60 (2026)  
+This review examines how EF-UniKP accounts for pH and temperature and how dataset composition affects reported performance.
+
+</details>
+
+### Community and contributions
+
+**Have you used UniKP?** We welcome pull requests with a DOI or preprint link, a sentence describing how the predictions informed your study, and a reference to the relevant figure, table, or methods section.
+
+For research collaborations, please [contact the UniKP team](mailto:yuhanid147@gmail.com). If you use UniKP in a publication, please cite the [original paper by Yu et al.](https://doi.org/10.1038/s41467-023-44113-1) (2023).
+
 
 # Demo-Preview
 
